@@ -1,6 +1,11 @@
 packages:
-  # include packages in subfolders (e.g. apps/ and packages/)
-  - "apps/**"
-  - 'packages/**'
-  # if required, exclude some directories
+  - apps/**
+  - packages/**
   - '!**/test/**'
+
+onlyBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - esbuild
+  - orcish-openai-connector
+  - sharp
+  - unrs-resolver

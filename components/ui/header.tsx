@@ -11,37 +11,37 @@ import { getTokens } from "@/server/tokens";
 import { Button } from "./button";
 
 export async function Header() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+	const session = await auth.api.getSession({
+		headers: await headers(),
+	});
 
-  const tokens = await getTokens();
+	const tokens = await getTokens();
 
-  return (
-    <header className="absolute flex w-full items-center justify-between p-5">
-      <Link href={"/"}>
-        <Image
-          width={50}
-          height={50}
-          src={"/orcish-ai-nextjs-framework.png"}
-          alt="Orcish AI NextJS Framework"
-          priority
-        />
-      </Link>
-      <div className="flex">
-        <ModeSwitcher />
+	return (
+		<header className="absolute flex w-full items-center justify-between p-5">
+			<Link href={"/"}>
+				<Image
+					width={50}
+					height={50}
+					src={"/orcish-ai-nextjs-framework.png"}
+					alt="Orcish AI NextJS Framework"
+					priority
+				/>
+			</Link>
+			<div className="flex">
+				<ModeSwitcher />
 
-        {session?.user ? (
-          <UserInfo tokens={tokens} />
-        ) : (
-          <Link href="/login">
-            <Button variant="outline">
-              <LogIn className="size-4 mr-2" />
-              Login
-            </Button>
-          </Link>
-        )}
-      </div>
-    </header>
-  );
+				{session?.user ? (
+					<UserInfo tokens={tokens} />
+				) : (
+					<Link href="/login">
+						<Button variant="outline">
+							<LogIn className="size-4 mr-2" />
+							Login
+						</Button>
+					</Link>
+				)}
+			</div>
+		</header>
+	);
 }
